@@ -1,7 +1,9 @@
 import { AuthOptions } from "next-auth";
 import SpotifyProvider from "next-auth/providers/spotify";
-import { PrismaAdapter } from "@auth/prisma-adapter";
-import { prisma } from "@/lib/prisma";
+// import { PrismaAdapter } from "@auth/prisma-adapter";
+// import { prisma } from "@/lib/prisma";
+
+import { refreshAccessToken } from "@/lib/spotify/refresh-token";
 
 export const authOptions: AuthOptions = {
   // adapter: PrismaAdapter(prisma),
@@ -36,18 +38,51 @@ export const authOptions: AuthOptions = {
 
   callbacks: {
     async jwt({ token, account }) {
-      if (account?.access_token) {
+      // Initial login
+      if (account) {
         token.accessToken = account.access_token;
         token.refreshToken = account.refresh_token;
+        const expiresIn =
+          typeof account.expires_in === "number"
+            ? account.expires_in
+            : 3600;
+
+        token.expiresAt = Date.now() + expiresIn * 1000;
+
+        return token;
       }
 
-      return token;
+      // Check expiry
+      if (Date.now() < (token.expiresAt as number)) {
+        return token;
+      }
+
+      // Refresh token
+      try {
+        const refreshed = await refreshAccessToken(
+          token.refreshToken as string
+        );
+
+        return {
+          ...token,
+          accessToken: refreshed.accessToken,
+          refreshToken: refreshed.refreshToken,
+          expiresAt: refreshed.expiresAt,
+        };
+      } catch (error) {
+        console.error("Refresh token failed:", error);
+
+        return {
+          ...token,
+          error: "RefreshAccessTokenError",
+        };
+      }
     },
 
     async session({ session, token }) {
-      session.accessToken = token.accessToken ?? undefined;
+      session.accessToken = token.accessToken as string;
       return session;
-    },
+    }
   },
 
   pages: {

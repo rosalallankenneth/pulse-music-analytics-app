@@ -18,10 +18,8 @@ import { TopTracksSkeleton } from "./top-tracks-skeleton";
 import { TopArtistsSkeleton } from "./top-artists-skeleton";
 
 import { RecentlyPlayedSidebar } from "./recently-played-sidebar";
-import { FavoriteGenresCard } from "./favorite-genres-card";
 import { ListeningDiversityCard } from "./listening-diversity-card";
 import { ExplicitRatioCard } from "./explicit-ratio-card";
-import { UserCard } from "./user-card";
 import { AudioSidebarSkeleton } from "./audio-sidebar-skeleton";
 
 export default function Dashboard() {
@@ -95,10 +93,6 @@ export default function Dashboard() {
                   tracks={sidebarRecent}
                 />
 
-                <FavoriteGenresCard
-                  artists={sidebarArtists}
-                />
-
                 <ListeningDiversityCard
                   artists={sidebarArtists}
                 />
@@ -106,8 +100,6 @@ export default function Dashboard() {
                 <ExplicitRatioCard
                   tracks={sidebarTracks}
                 />
-
-                <UserCard user={session?.user} />
               </>
             )}
           </div>

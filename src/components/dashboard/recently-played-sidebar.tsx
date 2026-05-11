@@ -18,7 +18,7 @@ export function RecentlyPlayedSidebar({
       </div>
 
       <div className="space-y-4">
-        {tracks.map((item) => {
+        {tracks.slice(0, 10).map((item) => {
           const track = item.track;
 
           if (!track || track.type !== "track") {

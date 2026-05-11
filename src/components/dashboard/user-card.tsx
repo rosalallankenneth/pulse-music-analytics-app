@@ -12,11 +12,17 @@ export function UserCard({
   return (
     <div className="glass rounded-3xl p-6">
       <div className="flex items-center gap-4">
-        <img
-          src={user?.image || ""}
-          alt={user?.name || ""}
-          className="w-16 h-16 rounded-full object-cover"
-        />
+        {user?.image ? (
+          <img
+            src={user.image}
+            alt={user?.name || "User"}
+            className="w-16 h-16 rounded-full object-cover"
+          />
+        ) : (
+          <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-zinc-400">
+            {user?.name?.charAt(0) || "U"}
+          </div>
+        )}
 
         <div>
           <h2 className="font-bold text-lg">
