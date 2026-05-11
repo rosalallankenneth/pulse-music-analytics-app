@@ -1,0 +1,69 @@
+import { createSpotifyClient } from "@/lib/spotify/client";
+
+export class SpotifyService {
+  private spotify;
+
+  constructor(accessToken: string) {
+    this.spotify = createSpotifyClient(accessToken);
+  }
+
+  async getTopArtists(limit = 10, timeRange: "short_term" | "medium_term" | "long_term" = "medium_term") {
+    const res = await this.spotify.getMyTopArtists({ limit, time_range: timeRange });
+
+    return res.body.items;
+  }
+
+  async getTopTracks(limit = 10, timeRange: "short_term" | "medium_term" | "long_term" = "medium_term") {
+    const res = await this.spotify.getMyTopTracks({ limit, time_range: timeRange });
+
+    return res.body.items;
+  }
+
+  async getRecentlyPlayed(limit = 20) {
+    const res = await this.spotify.getMyRecentlyPlayedTracks({ limit });
+
+    return res.body.items;
+  }
+
+  async getUserProfile() {
+    const res = await this.spotify.getMe();
+
+    return res.body;
+  }
+
+  async getPlaylist(playlistId: string) {
+    const res = await this.spotify.getPlaylist(playlistId);
+
+    return res.body;
+  }
+
+  async getPlaylistTracks(playlistId: string) {
+    const res = await this.spotify.getPlaylistTracks(playlistId);
+
+    return res.body.items;
+  }
+
+  async getAudioFeatures(trackIds: string[]) {
+    const res = await this.spotify.getAudioFeaturesForTracks(trackIds);
+
+    return res.body.audio_features;
+  }
+
+  async getArtist(id: string) {
+    const res = await this.spotify.getArtist(id);
+
+    return res.body;
+  }
+
+  async getArtistTopTracks(id: string) {
+    const res = await this.spotify.getArtistTopTracks(id, "US");
+
+    return res.body.tracks;
+  }
+
+  async getRelatedArtists(id: string) {
+    const res = await this.spotify.getArtistRelatedArtists(id);
+
+    return res.body.artists;
+  }
+}
