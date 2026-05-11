@@ -13,6 +13,10 @@ import { TimeRangeTabs } from "./time-range-tabs";
 import { TopTracksList } from "./top-tracks-list";
 import { TopArtistsList } from "./top-artists-list";
 
+import { useAudioAnalytics } from "@/hooks/use-audio-analytics";
+import { AudioRadarChart } from "@/components/charts/audio-radar-chart";
+import { AudioMetricCard } from "./audio-metric-card";
+
 export default function Dashboard() {
   const [timeRange, setTimeRange] =
     useState<SpotifyTimeRange>(
@@ -29,8 +33,15 @@ export default function Dashboard() {
     isLoading: artistsLoading,
   } = useTopArtists(timeRange);
 
+  const {
+    data: analytics,
+    isLoading: analyticsLoading,
+  } = useAudioAnalytics(timeRange);
+
   const loading =
-    tracksLoading || artistsLoading;
+    tracksLoading ||
+    artistsLoading ||
+    analyticsLoading;
 
   if (loading) {
     return (
@@ -60,14 +71,58 @@ export default function Dashboard() {
           onChange={setTimeRange}
         />
 
-        <div className="grid grid-cols-1 2xl:grid-cols-2 gap-6">
-          <TopTracksList
-            tracks={tracks || []}
-          />
+        <div className="grid grid-cols-1 2xl:grid-cols-[1fr_420px] gap-6">
+          <div className="space-y-6">
+            <TopTracksList tracks={tracks || []} />
 
-          <TopArtistsList
-            artists={artists || []}
-          />
+            <TopArtistsList artists={artists || []} />
+          </div>
+
+          <div className="space-y-6">
+            {analytics && (
+              <>
+                <AudioRadarChart
+                  analytics={analytics}
+                />
+
+                <div className="grid grid-cols-2 gap-4">
+                  <AudioMetricCard
+                    title="Danceability"
+                    value={analytics.danceability}
+                  />
+
+                  <AudioMetricCard
+                    title="Energy"
+                    value={analytics.energy}
+                  />
+
+                  <AudioMetricCard
+                    title="Mood"
+                    value={analytics.valence}
+                  />
+
+                  <AudioMetricCard
+                    title="Acoustic"
+                    value={analytics.acousticness}
+                  />
+                </div>
+
+                <div className="glass rounded-3xl p-6">
+                  <p className="text-zinc-400 text-sm mb-2">
+                    Average Tempo
+                  </p>
+
+                  <h2 className="text-5xl font-black">
+                    {Math.round(analytics.tempo)}
+                  </h2>
+
+                  <p className="text-zinc-500 mt-2">
+                    BPM
+                  </p>
+                </div>
+              </>
+            )}
+          </div>
         </div>
       </section>
     </main>

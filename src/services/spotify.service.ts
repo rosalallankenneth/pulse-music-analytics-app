@@ -66,4 +66,25 @@ export class SpotifyService {
 
     return res.body.artists;
   }
+
+  async getTopTracksWithAudioFeatures(
+    timeRange: "short_term" | "medium_term" | "long_term" = "medium_term"
+  ) {
+    const tracks = await this.getTopTracks(
+      10,
+      timeRange
+    );
+
+    const trackIds = tracks
+      .map((track) => track.id)
+      .filter(Boolean);
+
+    const features =
+      await this.getAudioFeatures(trackIds);
+
+    return tracks.map((track, index) => ({
+      track,
+      features: features[index],
+    }));
+  }
 }
