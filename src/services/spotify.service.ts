@@ -44,9 +44,28 @@ export class SpotifyService {
   }
 
   async getAudioFeatures(trackIds: string[]) {
-    const res = await this.spotify.getAudioFeaturesForTracks(trackIds);
+    try {
+      console.log("TRACK IDS", trackIds);
 
-    return res.body.audio_features;
+      const res =
+        await this.spotify.getAudioFeaturesForTracks(
+          trackIds
+        );
+
+      console.log(
+        "AUDIO FEATURES RESPONSE",
+        res.body
+      );
+
+      return res.body.audio_features;
+    } catch (error) {
+      console.error(
+        "GET AUDIO FEATURES ERROR",
+        error
+      );
+
+      return [];
+    }
   }
 
   async getArtist(id: string) {

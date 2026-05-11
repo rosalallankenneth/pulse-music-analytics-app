@@ -6,7 +6,7 @@ export function TopTracksSkeleton() {
       <DashboardSkeleton className="h-8 w-48 mb-6" />
 
       <div className="space-y-3">
-        {Array.from({ length: 10 }).map(
+        {Array.from({ length: 5 }).map(
           (_, index) => (
             <div
               key={index}

@@ -13,10 +13,10 @@ export function TopArtistsList({
         <h2 className="text-2xl font-black">
           Top Artists
         </h2>
-
-        <p className="text-sm text-zinc-400">
-          {artists.length} artists
-        </p>
+        
+        <button className="text-sm text-violet-400 hover:text-violet-300 transition">
+          See more
+        </button>
       </div>
 
       <div className="space-y-3">

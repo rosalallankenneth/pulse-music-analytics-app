@@ -14,9 +14,9 @@ export function TopTracksList({
           Top Tracks
         </h2>
 
-        <p className="text-sm text-zinc-400">
-          {tracks.length} tracks
-        </p>
+        <button className="text-sm text-violet-400 hover:text-violet-300 transition">
+          See more
+        </button>
       </div>
 
       <div className="space-y-3">

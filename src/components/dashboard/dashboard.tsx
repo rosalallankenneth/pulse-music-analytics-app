@@ -20,7 +20,11 @@ import { TopTracksSkeleton } from "./top-tracks-skeleton";
 import { TopArtistsSkeleton } from "./top-artists-skeleton";
 import { AudioSidebarSkeleton } from "./audio-sidebar-skeleton";
 
+import { useSession } from "next-auth/react";
+
 export default function Dashboard() {
+  const { data: session } = useSession();
+
   const [timeRange, setTimeRange] =
     useState<SpotifyTimeRange>(
       "medium_term"
@@ -41,6 +45,8 @@ export default function Dashboard() {
     isLoading: analyticsLoading,
   } = useAudioAnalytics(timeRange);
 
+  console.log({analytics, analyticsLoading});
+
   return (
     <main className="flex min-h-screen text-white">
       <Sidebar />
@@ -48,7 +54,7 @@ export default function Dashboard() {
       <section className="flex-1 p-8 overflow-hidden">
         <div className="mb-10">
           <p className="text-zinc-400 mb-2">
-            Analytics Dashboard
+            Welcome back, {session?.user?.name?.split(" ")[0]}!
           </p>
 
           <h1 className="text-5xl font-black tracking-tight">

@@ -20,7 +20,7 @@ export function useTopArtists(
         session.accessToken
       );
 
-      return service.getTopArtists(10, timeRange);
+      return service.getTopArtists(5, timeRange);
     },
 
     enabled: !!session?.accessToken,

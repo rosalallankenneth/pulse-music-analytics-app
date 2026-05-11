@@ -20,7 +20,7 @@ export function useTopTracks(
         session.accessToken
       );
 
-      return service.getTopTracks(10, timeRange);
+      return service.getTopTracks(5, timeRange);
     },
 
     enabled: !!session?.accessToken,
