@@ -11,7 +11,7 @@ export function useRecentlyPlayed() {
       if (!session?.accessToken) return [];
 
       const service = new SpotifyService(session.accessToken);
-      return service.getRecentlyPlayed();
+      return service.getRecentlyPlayed(50);
     },
     enabled: !!session?.accessToken,
   });

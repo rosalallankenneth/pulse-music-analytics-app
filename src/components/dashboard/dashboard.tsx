@@ -1,5 +1,7 @@
 "use client";
 
+import { useSession } from "next-auth/react";
+
 import { Sidebar } from "@/components/layout/sidebar";
 import { useState } from "react";
 
@@ -7,20 +9,20 @@ import { SpotifyTimeRange } from "@/types/spotify";
 
 import { useTopArtists } from "@/hooks/use-top-artists";
 import { useTopTracks } from "@/hooks/use-top-tracks";
+import { useListeningAnalyticsData } from "@/hooks/use-listening-analytics-data";
 
 import { TimeRangeTabs } from "./time-range-tabs";
 import { TopTracksList } from "./top-tracks-list";
 import { TopArtistsList } from "./top-artists-list";
-
-import { useAudioAnalytics } from "@/hooks/use-audio-analytics";
-import { AudioRadarChart } from "@/components/charts/audio-radar-chart";
-import { AudioMetricCard } from "./audio-metric-card";
-
 import { TopTracksSkeleton } from "./top-tracks-skeleton";
 import { TopArtistsSkeleton } from "./top-artists-skeleton";
-import { AudioSidebarSkeleton } from "./audio-sidebar-skeleton";
 
-import { useSession } from "next-auth/react";
+import { RecentlyPlayedSidebar } from "./recently-played-sidebar";
+import { FavoriteGenresCard } from "./favorite-genres-card";
+import { ListeningDiversityCard } from "./listening-diversity-card";
+import { ExplicitRatioCard } from "./explicit-ratio-card";
+import { UserCard } from "./user-card";
+import { AudioSidebarSkeleton } from "./audio-sidebar-skeleton";
 
 export default function Dashboard() {
   const { data: session } = useSession();
@@ -41,11 +43,13 @@ export default function Dashboard() {
   } = useTopArtists(timeRange);
 
   const {
-    data: analytics,
+    data: analyticsData,
     isLoading: analyticsLoading,
-  } = useAudioAnalytics(timeRange);
+  } = useListeningAnalyticsData(timeRange);
 
-  console.log({analytics, analyticsLoading});
+  const sidebarTracks = analyticsData?.tracks || [];
+  const sidebarArtists = analyticsData?.artists || [];
+  const sidebarRecent = analyticsData?.recent || [];
 
   return (
     <main className="flex min-h-screen text-white">
@@ -83,49 +87,27 @@ export default function Dashboard() {
           </div>
 
           <div className="space-y-6">
-            {analyticsLoading || !analytics ? (
+            {analyticsLoading ? (
               <AudioSidebarSkeleton />
             ) : (
               <>
-                <AudioRadarChart
-                  analytics={analytics}
+                <RecentlyPlayedSidebar
+                  tracks={sidebarRecent}
                 />
 
-                <div className="grid grid-cols-2 gap-4">
-                  <AudioMetricCard
-                    title="Danceability"
-                    value={analytics.danceability}
-                  />
+                <FavoriteGenresCard
+                  artists={sidebarArtists}
+                />
 
-                  <AudioMetricCard
-                    title="Energy"
-                    value={analytics.energy}
-                  />
+                <ListeningDiversityCard
+                  artists={sidebarArtists}
+                />
 
-                  <AudioMetricCard
-                    title="Mood"
-                    value={analytics.valence}
-                  />
+                <ExplicitRatioCard
+                  tracks={sidebarTracks}
+                />
 
-                  <AudioMetricCard
-                    title="Acoustic"
-                    value={analytics.acousticness}
-                  />
-                </div>
-
-                <div className="glass rounded-3xl p-6">
-                  <p className="text-zinc-400 text-sm mb-2">
-                    Average Tempo
-                  </p>
-
-                  <h2 className="text-5xl font-black">
-                    {Math.round(analytics.tempo)}
-                  </h2>
-
-                  <p className="text-zinc-500 mt-2">
-                    BPM
-                  </p>
-                </div>
+                <UserCard user={session?.user} />
               </>
             )}
           </div>
