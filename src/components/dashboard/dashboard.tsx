@@ -1,7 +1,6 @@
 "use client";
 
 import { Sidebar } from "@/components/layout/sidebar";
-import { Loader } from "@mantine/core";
 import { useState } from "react";
 
 import { SpotifyTimeRange } from "@/types/spotify";
@@ -16,6 +15,10 @@ import { TopArtistsList } from "./top-artists-list";
 import { useAudioAnalytics } from "@/hooks/use-audio-analytics";
 import { AudioRadarChart } from "@/components/charts/audio-radar-chart";
 import { AudioMetricCard } from "./audio-metric-card";
+
+import { TopTracksSkeleton } from "./top-tracks-skeleton";
+import { TopArtistsSkeleton } from "./top-artists-skeleton";
+import { AudioSidebarSkeleton } from "./audio-sidebar-skeleton";
 
 export default function Dashboard() {
   const [timeRange, setTimeRange] =
@@ -37,19 +40,6 @@ export default function Dashboard() {
     data: analytics,
     isLoading: analyticsLoading,
   } = useAudioAnalytics(timeRange);
-
-  const loading =
-    tracksLoading ||
-    artistsLoading ||
-    analyticsLoading;
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader color="violet" size="lg" />
-      </div>
-    );
-  }
 
   return (
     <main className="flex min-h-screen text-white">
@@ -73,13 +63,23 @@ export default function Dashboard() {
 
         <div className="grid grid-cols-1 2xl:grid-cols-[1fr_420px] gap-6">
           <div className="space-y-6">
-            <TopTracksList tracks={tracks || []} />
+            {tracksLoading ? (
+              <TopTracksSkeleton />
+            ) : (
+              <TopTracksList tracks={tracks || []} />
+            )}
 
-            <TopArtistsList artists={artists || []} />
+            {artistsLoading ? (
+              <TopArtistsSkeleton />
+            ) : (
+              <TopArtistsList artists={artists || []} />
+            )}
           </div>
 
           <div className="space-y-6">
-            {analytics && (
+            {analyticsLoading || !analytics ? (
+              <AudioSidebarSkeleton />
+            ) : (
               <>
                 <AudioRadarChart
                   analytics={analytics}
