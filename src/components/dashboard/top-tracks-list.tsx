@@ -1,0 +1,67 @@
+import { motion } from "framer-motion";
+
+interface Props {
+  tracks: SpotifyApi.TrackObjectFull[];
+}
+
+export function TopTracksList({
+  tracks,
+}: Props) {
+  return (
+    <div className="glass rounded-3xl p-6">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-2xl font-black">
+          Top Tracks
+        </h2>
+
+        <p className="text-sm text-zinc-400">
+          {tracks.length} tracks
+        </p>
+      </div>
+
+      <div className="space-y-3">
+        {tracks.map((track, index) => (
+          <motion.div
+            key={track.id}
+            whileHover={{ scale: 1.01 }}
+            className="flex items-center justify-between bg-white/5 hover:bg-white/10 transition rounded-2xl p-4"
+          >
+            <div className="flex items-center gap-4">
+              <div className="text-zinc-500 w-5">
+                #{index + 1}
+              </div>
+
+              <img
+                src={track.album.images?.[0]?.url}
+                alt={track.name}
+                className="w-16 h-16 rounded-xl object-cover"
+              />
+
+              <div>
+                <h3 className="font-semibold">
+                  {track.name}
+                </h3>
+
+                <p className="text-sm text-zinc-400">
+                  {track.artists
+                    .map((a) => a.name)
+                    .join(", ")}
+                </p>
+              </div>
+            </div>
+
+            <div className="text-right">
+              <p className="text-sm text-zinc-400">
+                Popularity
+              </p>
+
+              <p className="font-semibold">
+                {track.popularity}
+              </p>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}

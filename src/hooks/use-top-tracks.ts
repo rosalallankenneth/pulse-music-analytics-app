@@ -1,18 +1,28 @@
 import { useQuery } from "@tanstack/react-query";
 import { SpotifyService } from "@/services/spotify.service";
 import { useSession } from "next-auth/react";
+import { SpotifyTimeRange } from "@/types/spotify";
 
-export function useTopTracks() {
+export function useTopTracks(
+  timeRange: SpotifyTimeRange
+) {
   const { data: session } = useSession();
 
   return useQuery({
-    queryKey: ["top-tracks"],
-    queryFn: async () => {
-      if (!session?.accessToken) return [];
+    queryKey: ["top-tracks", timeRange],
 
-      const service = new SpotifyService(session.accessToken);
-      return service.getTopTracks();
+    queryFn: async () => {
+      if (!session?.accessToken) {
+        return [];
+      }
+
+      const service = new SpotifyService(
+        session.accessToken
+      );
+
+      return service.getTopTracks(10, timeRange);
     },
+
     enabled: !!session?.accessToken,
   });
 }
