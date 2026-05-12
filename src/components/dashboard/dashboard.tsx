@@ -50,10 +50,10 @@ export default function Dashboard() {
   const sidebarRecent = analyticsData?.recent || [];
 
   return (
-    <main className="flex min-h-screen text-white">
+    <main className="flex h-screen text-white overflow-hidden">
       <Sidebar />
 
-      <section className="flex-1 p-8 overflow-hidden">
+      <section className="flex-1 p-8 h-screen overflow-y-auto">
         <div className="mb-10">
           <p className="text-zinc-400 mb-2">
             Welcome back, {session?.user?.name?.split(" ")[0]}!

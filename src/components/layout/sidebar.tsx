@@ -33,7 +33,7 @@ export function Sidebar() {
   const { data: session } = useSession();
 
   return (
-    <aside className="w-72 border-r border-white/10 p-6 flex flex-col h-screen">
+    <aside className="w-72 border-r border-white/10 p-6 h-screen flex flex-col">
       {/* Logo */}
       <h1 className="text-3xl font-bold mb-10">
         Pulse
