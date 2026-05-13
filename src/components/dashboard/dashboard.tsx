@@ -20,7 +20,7 @@ import { TopArtistsSkeleton } from "./top-artists-skeleton";
 import { RecentlyPlayedSidebar } from "./recently-played-sidebar";
 import { ListeningDiversityCard } from "./listening-diversity-card";
 import { ExplicitRatioCard } from "./explicit-ratio-card";
-import { AudioSidebarSkeleton } from "./audio-sidebar-skeleton";
+import { SidebarSkeleton } from "./sidebar-skeleton";
 
 export default function Dashboard() {
   const { data: session } = useSession();
@@ -53,7 +53,7 @@ export default function Dashboard() {
     <main className="flex h-screen text-white overflow-hidden">
       <Sidebar />
 
-      <section className="flex-1 p-8 h-screen overflow-y-auto">
+      <section className="flex-1 p-8 h-screen overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
         <div className="mb-10">
           <p className="text-zinc-400 mb-2">
             Welcome back, {session?.user?.name?.split(" ")[0]}!
@@ -86,7 +86,7 @@ export default function Dashboard() {
 
           <div className="space-y-6">
             {analyticsLoading ? (
-              <AudioSidebarSkeleton />
+              <SidebarSkeleton />
             ) : (
               <>
                 <RecentlyPlayedSidebar

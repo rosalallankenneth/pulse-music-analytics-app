@@ -1,6 +1,6 @@
 import { DashboardSkeleton } from "@/components/ui/dashboard-skeleton";
 
-export function AudioSidebarSkeleton() {
+export function SidebarSkeleton() {
   return (
     <div className="space-y-6">
       <div className="glass rounded-3xl p-6">
