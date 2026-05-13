@@ -10,27 +10,35 @@ import {
 
 import { signOut, useSession } from "next-auth/react";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 const links = [
   {
     label: "Dashboard",
     icon: BarChart3,
+    href: "/",
   },
   {
     label: "Artists",
     icon: Users,
+    href: "/artists",
   },
   {
     label: "Playlists",
     icon: Music2,
+    href: "/playlists",
   },
   {
     label: "Timeline",
     icon: Clock3,
+    href: "/timeline",
   },
 ];
 
 export function Sidebar() {
   const { data: session } = useSession();
+  const pathname = usePathname();
 
   return (
     <aside className="w-72 border-r border-white/10 p-6 h-screen flex flex-col">
@@ -41,15 +49,29 @@ export function Sidebar() {
 
       {/* Navigation */}
       <div className="space-y-3 flex-1">
-        {links.map((link) => (
-          <button
-            key={link.label}
-            className="glass w-full flex items-center gap-3 p-4 rounded-2xl hover:bg-white/10 transition"
-          >
-            <link.icon size={20} />
-            <span>{link.label}</span>
-          </button>
-        ))}
+        {links.map((link) => {
+          const isActive =
+            pathname === link.href;
+
+          return (
+            <Link
+              key={link.label}
+              href={link.href}
+              className={`
+                glass w-full flex items-center gap-3 p-4 rounded-2xl transition
+                ${
+                  isActive
+                    ? "bg-white/15 border border-white/10"
+                    : "hover:bg-white/10"
+                }
+              `}
+            >
+              <link.icon size={20} />
+
+              <span>{link.label}</span>
+            </Link>
+          );
+        })}
       </div>
 
       {/* User Footer */}
