@@ -24,8 +24,6 @@ export default function ArtistsPage() {
     isLoading,
   } = useTopArtists(timeRange, 24);
 
-  console.log({artists})
-
   return (
     <main className="flex h-screen overflow-hidden text-white">
       <Sidebar />
