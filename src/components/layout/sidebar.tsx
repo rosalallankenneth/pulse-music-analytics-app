@@ -6,6 +6,7 @@ import {
   Users,
   Clock3,
   LogOut,
+  Music,
 } from "lucide-react";
 
 import { signOut, useSession } from "next-auth/react";
@@ -31,7 +32,7 @@ const links = [
   },
   {
     label: "Playlists",
-    icon: Music2,
+    icon: Music,
     href: "/playlists",
   },
   {

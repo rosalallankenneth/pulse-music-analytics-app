@@ -1,4 +1,7 @@
+"use client";
+
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 interface Props {
   artists: SpotifyApi.ArtistObjectFull[];
@@ -13,10 +16,13 @@ export function TopArtistsList({
         <h2 className="text-2xl font-black">
           Top Artists
         </h2>
-        
-        <button className="text-sm text-violet-400 hover:text-violet-300 transition">
+
+        <Link
+          href="/artists"
+          className="text-sm text-violet-400 hover:text-violet-300 transition"
+        >
           See more
-        </button>
+        </Link>
       </div>
 
       <div className="space-y-3">
