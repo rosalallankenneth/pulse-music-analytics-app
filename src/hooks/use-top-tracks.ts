@@ -4,7 +4,8 @@ import { useSession } from "next-auth/react";
 import { SpotifyTimeRange } from "@/types/spotify";
 
 export function useTopTracks(
-  timeRange: SpotifyTimeRange
+  timeRange: SpotifyTimeRange,
+  limit: number = 5
 ) {
   const { data: session } = useSession();
 
@@ -20,7 +21,7 @@ export function useTopTracks(
         session.accessToken
       );
 
-      return service.getTopTracks(5, timeRange);
+      return service.getTopTracks(limit, timeRange);
     },
 
     enabled: !!session?.accessToken,

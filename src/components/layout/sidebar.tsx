@@ -20,6 +20,11 @@ const links = [
     href: "/",
   },
   {
+    label: "Tracks",
+    icon: Music2,
+    href: "/tracks",
+  },
+  {
     label: "Artists",
     icon: Users,
     href: "/artists",
