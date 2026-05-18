@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { Sidebar } from "@/components/layout/sidebar";
 import { SpotifyService } from "@/services/spotify.service";
+import Link from "next/link";
 
 export default function PlaylistsPage() {
   const { data: session, status } = useSession();
@@ -63,11 +64,10 @@ export default function PlaylistsPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {playlists.map((playlist) => (
-              <a
+              <Link
                 key={playlist.id}
-                href={playlist.external_urls.spotify}
-                target="_blank"
-                className="glass rounded-3xl p-5 hover:bg-white/10 transition"
+                href={`/playlists/${playlist.id}`}
+                className="glass rounded-3xl p-5 hover:bg-white/10 transition block"
               >
                 <img
                   src={
@@ -83,7 +83,7 @@ export default function PlaylistsPage() {
                 <p className="text-sm text-zinc-400">
                   {playlist.items?.total ?? 0} tracks
                 </p>
-              </a>
+              </Link>
             ))}
           </div>
         )}

@@ -22,7 +22,7 @@ export default function ArtistsPage() {
   const {
     data: artists,
     isLoading,
-  } = useTopArtists(timeRange, 24);
+  } = useTopArtists(timeRange, 50);
 
   return (
     <main className="flex h-screen overflow-hidden text-white">

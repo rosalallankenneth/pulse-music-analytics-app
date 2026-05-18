@@ -46,6 +46,24 @@ export class SpotifyService {
     return unique;
   }
 
+  async getUserProfile() {
+    const res = await this.spotify.getMe();
+
+    return res.body;
+  }
+
+  async getPlaylist(playlistId: string) {
+    const res = await this.spotify.getPlaylist(playlistId);
+
+    return res.body;
+  }
+
+  async getPlaylistTracks(playlistId: string) {
+    const res = await this.spotify.getPlaylistTracks(playlistId);
+
+    return res.body.items;
+  }
+
   async getArtist(id: string) {
     const res = await this.spotify.getArtist(id);
 
@@ -162,7 +180,6 @@ export class SpotifyService {
 
   async getUserPlaylists(limit = 20) {
     const res = await this.spotify.getUserPlaylists({ limit });
-    console.log(res.body);
     return res.body.items;
   }
 }
