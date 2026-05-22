@@ -7,6 +7,17 @@ interface Props {
   tracks: SpotifyApi.TrackObjectFull[];
 }
 
+function formatDuration(ms: number) {
+  const minutes = Math.floor(ms / 60000);
+  const seconds = Math.floor(
+    (ms % 60000) / 1000
+  );
+
+  return `${minutes}:${seconds
+    .toString()
+    .padStart(2, "0")}`;
+}
+
 export function TopTracksList({
   tracks,
 }: Props) {
@@ -58,11 +69,13 @@ export function TopTracksList({
 
             <div className="text-right">
               <p className="text-sm text-zinc-400">
-                Popularity
+                Duration
               </p>
 
               <p className="font-semibold">
-                {track.popularity}
+                {formatDuration(
+                  track.duration_ms
+                )}
               </p>
             </div>
           </motion.div>

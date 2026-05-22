@@ -55,16 +55,6 @@ export function TopArtistsList({
                 </p>
               </div>
             </div>
-
-            <div className="text-right">
-              <p className="text-sm text-zinc-400">
-                Popularity
-              </p>
-
-              <p className="font-semibold">
-                {artist.popularity}
-              </p>
-            </div>
           </motion.div>
         ))}
       </div>

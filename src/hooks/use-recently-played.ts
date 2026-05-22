@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { SpotifyService } from "@/services/spotify.service";
 import { useSession } from "next-auth/react";
 
-export function useRecentlyPlayed() {
+export function useRecentlyPlayed(limit: number = 50) {
   const { data: session } = useSession();
 
   return useQuery({
@@ -11,7 +11,7 @@ export function useRecentlyPlayed() {
       if (!session?.accessToken) return [];
 
       const service = new SpotifyService(session.accessToken);
-      return service.getRecentlyPlayed(50);
+      return service.getRecentlyPlayed(limit);
     },
     enabled: !!session?.accessToken,
   });

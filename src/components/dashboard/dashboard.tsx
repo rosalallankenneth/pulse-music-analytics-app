@@ -27,7 +27,7 @@ export default function Dashboard() {
 
   const [timeRange, setTimeRange] =
     useState<SpotifyTimeRange>(
-      "medium_term"
+      "short_term"
     );
 
   const {
@@ -39,6 +39,7 @@ export default function Dashboard() {
     data: artists,
     isLoading: artistsLoading,
   } = useTopArtists(timeRange);
+  console.log({artists})
 
   const {
     data: analyticsData,
