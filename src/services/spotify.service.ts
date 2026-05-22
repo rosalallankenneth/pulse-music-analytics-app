@@ -19,13 +19,13 @@ export class SpotifyService {
     return res.body.items;
   }
 
-  async getRecentlyPlayed(limit = 10) {
-    const res =
-      await this.spotify.getMyRecentlyPlayedTracks({
-        limit: 50,
-      });
+  async getRecentlyPlayed(limit = 50) {
+    const res = await this.spotify.getMyRecentlyPlayedTracks({
+      limit: Math.min(limit, 50),
+    });
 
     const items = res.body.items || [];
+
     const seen = new Set<string>();
     const unique = [];
 
@@ -38,9 +38,7 @@ export class SpotifyService {
       seen.add(id);
       unique.push(item);
 
-      if (unique.length === limit) {
-        break;
-      }
+      if (unique.length >= limit) break;
     }
 
     return unique;

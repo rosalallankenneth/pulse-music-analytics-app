@@ -46,14 +46,17 @@ function minutesBetween(a: string, b: string) {
 }
 
 export default function TimelinePage() {
-  const { data: tracks, isLoading } =
-    useRecentlyPlayed(50);
+  const { data: tracks, isLoading } = useRecentlyPlayed(50);
+
+  if (tracks && tracks.length < 50) {
+    console.warn("Expected 50 tracks, got:", tracks.length);
+  }
 
   const [view, setView] = useState<
-    "timeline" | "sessions"
+    "timeline" | "sessions" | "heatmap"
   >("timeline");
 
-  /* ---------------- Phase 1 ---------------- */
+  /* ---------------- Timeline 1 ---------------- */
 
   const groupedByDay = useMemo(() => {
     if (!tracks) return [];
@@ -73,7 +76,7 @@ export default function TimelinePage() {
     return Object.entries(groups);
   }, [tracks]);
 
-  /* ---------------- Phase 2 ---------------- */
+  /* ---------------- Sessions 2 ---------------- */
 
   const groupedTracks = useMemo(() => {
     if (!tracks) return [];
@@ -144,8 +147,82 @@ export default function TimelinePage() {
     });
   }, [tracks]);
 
-  /* ---------------- UI ---------------- */
+  /* ---------------- Heatmap 3 ---------------- */
+  const heatmapData = useMemo(() => {
+    if (!tracks) return [];
 
+    const days = [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+    ];
+
+    const matrix: Record<
+      string,
+      Record<number, number>
+    > = {};
+
+    days.forEach((day) => {
+      matrix[day] = {};
+
+      for (let hour = 0; hour < 24; hour++) {
+        matrix[day][hour] = 0;
+      }
+    });
+
+    tracks.forEach((item) => {
+      const date = new Date(
+        item.played_at
+      );
+
+      const day =
+        days[date.getDay()];
+
+      const hour =
+        date.getHours();
+
+      matrix[day][hour] += 1;
+    });
+
+    return days.map((day) => ({
+      day,
+      hours: matrix[day],
+    }));
+  }, [tracks]);
+
+  const peakHour = useMemo(() => {
+    if (!tracks?.length) return null;
+
+    const hours: Record<number, number> =
+      {};
+
+    for (let i = 0; i < 24; i++) {
+      hours[i] = 0;
+    }
+
+    tracks.forEach((item) => {
+      const hour = new Date(
+        item.played_at
+      ).getHours();
+
+      hours[hour]++;
+    });
+
+    const topHour = Object.entries(
+      hours
+    ).sort(
+      (a, b) =>
+        Number(b[1]) - Number(a[1])
+    )[0];
+
+    return topHour;
+  }, [tracks]);
+
+  /* ---------------- UI ---------------- */
   return (
     <main className="flex h-screen overflow-hidden text-white">
       <Sidebar />
@@ -195,6 +272,19 @@ export default function TimelinePage() {
                 }`}
               >
                 Sessions
+              </button>
+
+              <button
+                onClick={() =>
+                  setView("heatmap")
+                }
+                className={`px-4 py-2 rounded-xl transition ${
+                  view === "heatmap"
+                    ? "bg-white/15"
+                    : "bg-white/5 hover:bg-white/10"
+                }`}
+              >
+                Heatmap
               </button>
             </div>
           </div>
@@ -320,7 +410,7 @@ export default function TimelinePage() {
               )
             )}
           </div>
-        ) : (
+        ) : view === "sessions" ? (
           /* ---------------- PHASE 2 (UNCHANGED) ---------------- */
           <div className="space-y-10">
             {groupedTracks.map(
@@ -437,6 +527,125 @@ export default function TimelinePage() {
                 </div>
               )
             )}
+          </div>
+        ) : (
+          <div className="space-y-8">
+            {/* INSIGHTS */}
+            <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+              <div className="glass rounded-[2rem] p-6">
+                <p className="text-zinc-500 mb-3">
+                  Peak Listening Hour
+                </p>
+
+                <h2 className="text-5xl font-black">
+                  {peakHour?.[0]}:00
+                </h2>
+
+                <p className="text-zinc-400 mt-3">
+                  Your most active listening
+                  hour recently.
+                </p>
+              </div>
+
+              <div className="glass rounded-[2rem] p-6">
+                <p className="text-zinc-500 mb-3">
+                  Total Plays
+                </p>
+
+                <h2 className="text-5xl font-black">
+                  {tracks?.length || 0}
+                </h2>
+
+                <p className="text-zinc-400 mt-3">
+                  Recently played tracks
+                  analyzed.
+                </p>
+              </div>
+
+              <div className="glass rounded-[2rem] p-6">
+                <p className="text-zinc-500 mb-3">
+                  Timeline Density
+                </p>
+
+                <h2 className="text-5xl font-black">
+                  High
+                </h2>
+
+                <p className="text-zinc-400 mt-3">
+                  Your listening activity is
+                  highly consistent.
+                </p>
+              </div>
+            </div>
+
+            {/* HEATMAP */}
+            <div className="glass rounded-[2rem] p-8 overflow-x-auto">
+              <div className="min-w-[1100px]">
+                {/* HOURS */}
+                <div className="grid grid-cols-[100px_repeat(24,minmax(0,1fr))] gap-2 mb-3">
+                  <div />
+
+                  {Array.from({
+                    length: 24,
+                  }).map((_, hour) => (
+                    <div
+                      key={hour}
+                      className="text-center text-xs text-zinc-500"
+                    >
+                      {hour}
+                    </div>
+                  ))}
+                </div>
+
+                {/* GRID */}
+                <div className="space-y-2">
+                  {heatmapData.map((row) => (
+                    <div
+                      key={row.day}
+                      className="grid grid-cols-[100px_repeat(24,minmax(0,1fr))] gap-2"
+                    >
+                      {/* DAY */}
+                      <div className="flex items-center text-sm text-zinc-400">
+                        {row.day}
+                      </div>
+
+                      {/* CELLS */}
+                      {Object.entries(
+                        row.hours
+                      ).map(
+                        ([hour, value]) => {
+                          const intensity =
+                            Number(value);
+
+                          return (
+                            <div
+                              key={hour}
+                              className={`
+                                aspect-square rounded-lg border border-white/5 transition hover:scale-110
+                                ${
+                                  intensity === 0
+                                    ? "bg-white/[0.03]"
+                                    : intensity ===
+                                      1
+                                    ? "bg-violet-500/30"
+                                    : intensity ===
+                                      2
+                                    ? "bg-violet-500/50"
+                                    : intensity ===
+                                      3
+                                    ? "bg-violet-500/70"
+                                    : "bg-violet-400"
+                                }
+                              `}
+                            />
+                          );
+                        }
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         )}
       </section>
