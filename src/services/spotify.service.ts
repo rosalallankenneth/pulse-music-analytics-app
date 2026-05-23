@@ -86,7 +86,7 @@ export class SpotifyService {
 
     const albumsData = await albumsRes.json();
 
-    const albumIds = (albumsData.items || []).map((a: any) => a.id);
+    const albumIds = (albumsData.items || []).map((a: SpotifyApi.AlbumObjectSimplified) => a.id);
 
     if (albumIds.length === 0) return [];
 

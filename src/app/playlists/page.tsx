@@ -5,11 +5,12 @@ import { useSession } from "next-auth/react";
 import { Sidebar } from "@/components/layout/sidebar";
 import { SpotifyService } from "@/services/spotify.service";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function PlaylistsPage() {
   const { data: session, status } = useSession();
 
-  const [playlists, setPlaylists] = useState<any[]>([]);
+  const [playlists, setPlaylists] = useState<SpotifyApi.PlaylistObjectSimplified[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -69,10 +70,13 @@ export default function PlaylistsPage() {
                 href={`/playlists/${playlist.id}`}
                 className="glass rounded-3xl p-5 hover:bg-white/10 transition block"
               >
-                <img
+                <Image
                   src={
-                    playlist.images?.[0]?.url
+                    playlist.images?.[0]?.url || ''
                   }
+                  alt={playlist.name}
+                  width={320}
+                  height={320}
                   className="w-full aspect-square object-cover rounded-2xl mb-4"
                 />
 

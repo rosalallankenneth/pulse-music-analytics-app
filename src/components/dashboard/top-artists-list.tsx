@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 
 interface Props {
   artists: SpotifyApi.ArtistObjectFull[];
@@ -37,9 +38,11 @@ export function TopArtistsList({
                 #{index + 1}
               </div>
 
-              <img
-                src={artist.images?.[0]?.url}
+              <Image
+                src={artist.images?.[0]?.url || ''}
                 alt={artist.name}
+                width={64}
+                height={64}
                 className="w-16 h-16 rounded-xl object-cover"
               />
 

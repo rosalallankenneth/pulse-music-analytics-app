@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 
 import { Sidebar } from "@/components/layout/sidebar";
+import Image from "next/image";
 import { SpotifyService } from "@/services/spotify.service";
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -15,9 +16,8 @@ interface Props {
 export default function ArtistPage({ id }: Props) {
   const router = useRouter();
   const { data: session, status } = useSession();
-  const [artist, setArtist] = useState<any>(null);
-  const [topTracks, setTopTracks] = useState<any[]>([]);
-  const [related, setRelated] = useState<any[]>([]);
+  const [artist, setArtist] = useState<SpotifyApi.ArtistObjectFull | null>(null);
+  const [topTracks, setTopTracks] = useState<SpotifyApi.TrackObjectFull[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -28,16 +28,13 @@ export default function ArtistPage({ id }: Props) {
       try {
         setLoading(true);
 
-        const [artistData, tracks, relatedArtists] =
-          await Promise.all([
-            service.getArtist(id),
-            service.getArtistTopTracks(id),
-            service.getRelatedArtists(id),
-          ]);
+        const [artistData, tracks] = await Promise.all([
+          service.getArtist(id),
+          service.getArtistTopTracks(id),
+        ]);
 
         setArtist(artistData);
         setTopTracks(tracks);
-        setRelated(relatedArtists);
       } finally {
         setLoading(false);
       }
@@ -115,8 +112,11 @@ export default function ArtistPage({ id }: Props) {
 
         {/* HERO */}
         <div className="flex items-center gap-6 mb-10">
-          <img
-            src={artist.images?.[0]?.url}
+          <Image
+            src={artist.images?.[0]?.url || ''}
+            alt={artist.name}
+            width={160}
+            height={160}
             className="w-40 h-40 rounded-3xl object-cover"
           />
 
@@ -177,7 +177,7 @@ export default function ArtistPage({ id }: Props) {
 
                   <div className="flex flex-wrap gap-2">
                     {track.artists?.map(
-                      (artist: any) => (
+                      (artist: SpotifyApi.ArtistObjectSimplified) => (
                         <span
                           key={artist.id}
                           className="text-xs px-2 py-1 rounded-full bg-white/5 text-zinc-300"

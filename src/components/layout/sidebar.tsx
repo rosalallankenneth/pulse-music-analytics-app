@@ -14,6 +14,7 @@ import {
 
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -120,8 +121,10 @@ export function Sidebar() {
           <>
             <div className="flex items-center gap-3 mb-4">
               {session?.user?.image ? (
-                <img
-                  src={session.user.image}
+                <Image
+                  src={session.user.image || ''}
+                  width={40}
+                  height={40}
                   className="w-10 h-10 rounded-full"
                   alt="User"
                 />

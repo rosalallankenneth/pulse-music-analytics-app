@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 interface Props {
@@ -29,11 +30,13 @@ export function ArtistCard({
         className="glass rounded-3xl overflow-hidden group"
       >
         <div className="relative aspect-square overflow-hidden">
-          <img
+          <Image
             src={
               artist.images?.[0]?.url || ""
             }
             alt={artist.name}
+            width={400}
+            height={400}
             className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
           />
 

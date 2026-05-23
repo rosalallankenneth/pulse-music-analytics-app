@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 interface Props {
   tracks: SpotifyApi.PlayHistoryObject[];
@@ -35,11 +36,13 @@ export function RecentlyPlayedSidebar({
               key={`${track.id}-${item.played_at}`}
               className="flex items-center gap-4"
             >
-              <img
+              <Image
                 src={
-                  track.album.images?.[0]?.url
+                  track.album.images?.[0]?.url || ''
                 }
                 alt={track.name}
+                width={56}
+                height={56}
                 className="w-14 h-14 rounded-xl object-cover"
               />
 

@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import { useParams } from "next/navigation";
 
 import { Sidebar } from "@/components/layout/sidebar";
+import Image from "next/image";
 import { SpotifyService } from "@/services/spotify.service";
 
 export default function PlaylistPage() {
@@ -12,8 +13,8 @@ export default function PlaylistPage() {
   const params = useParams();
   const id = params.id as string;
 
-  const [playlist, setPlaylist] = useState<any>(null);
-  const [tracks, setTracks] = useState<any[]>([]);
+  const [playlist, setPlaylist] = useState<SpotifyApi.PlaylistObjectFull | null>(null);
+  const [tracks, setTracks] = useState<SpotifyApi.PlaylistTrackObject[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -89,8 +90,11 @@ export default function PlaylistPage() {
       <section className="flex-1 overflow-y-auto p-8">
         {/* HEADER */}
         <div className="flex items-center gap-6 mb-10">
-          <img
-            src={playlist.images?.[0]?.url}
+          <Image
+            src={playlist.images?.[0]?.url || ''}
+            alt={playlist.name ?? 'Playlist cover'}
+            width={160}
+            height={160}
             className="w-40 h-40 rounded-3xl object-cover"
           />
 
@@ -134,7 +138,7 @@ export default function PlaylistPage() {
                   <p className="text-sm text-zinc-400">
                     {track.artists
                       ?.map(
-                        (a: any) => a.name
+                        (a: SpotifyApi.ArtistObjectSimplified) => a.name
                       )
                       .join(", ")}
                   </p>

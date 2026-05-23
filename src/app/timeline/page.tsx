@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { Sidebar } from "@/components/layout/sidebar";
+import Image from "next/image";
 import { useRecentlyPlayed } from "@/hooks/use-recently-played";
 
 /* ---------------- shared utils ---------------- */
@@ -61,7 +62,7 @@ export default function TimelinePage() {
   const groupedByDay = useMemo(() => {
     if (!tracks) return [];
 
-    const groups: Record<string, any[]> = {};
+    const groups: Record<string, SpotifyApi.PlayHistoryObject[]> = {};
 
     tracks.forEach((item) => {
       const key = formatDay(item.played_at);
@@ -81,9 +82,9 @@ export default function TimelinePage() {
   const groupedTracks = useMemo(() => {
     if (!tracks) return [];
 
-    const sessions: any[] = [];
+    const sessions: SpotifyApi.PlayHistoryObject[][] = [];
 
-    let currentSession: any[] = [];
+    let currentSession: SpotifyApi.PlayHistoryObject[] = [];
 
     tracks.forEach((item, index) => {
       if (index === 0) {
@@ -122,9 +123,9 @@ export default function TimelinePage() {
         number
       > = {};
 
-      session.forEach((item: any) => {
+      session.forEach((item: SpotifyApi.PlayHistoryObject) => {
         item.track.artists.forEach(
-          (artist: any) => {
+          (artist: SpotifyApi.ArtistObjectSimplified) => {
             artistCount[artist.name] =
               (artistCount[artist.name] ||
                 0) + 1;
@@ -353,13 +354,16 @@ export default function TimelinePage() {
                               <div className="flex-1 glass rounded-3xl p-5 hover:bg-white/10 transition">
                                 <div className="flex items-center justify-between gap-6">
                                   <div className="flex items-center gap-4 min-w-0">
-                                    <img
+                                    <Image
                                       src={
                                         track
                                           .album
                                           ?.images?.[0]
-                                          ?.url
+                                          ?.url || ''
                                       }
+                                      alt={track.name}
+                                      width={80}
+                                      height={80}
                                       className="w-20 h-20 rounded-2xl object-cover"
                                     />
 
@@ -372,7 +376,7 @@ export default function TimelinePage() {
 
                                       <p className="text-zinc-400 truncate">
                                         {track.artists
-                                          .map((a: SpotifyApi.ArtistObjectFull) => a.name)
+                                                                                  .map((a: SpotifyApi.ArtistObjectSimplified) => a.name)
                                           .join(
                                             ", "
                                           )}
@@ -461,7 +465,7 @@ export default function TimelinePage() {
                   <div className="p-6">
                     <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
                       {session.tracks.map(
-                        (item: any, i: number) => {
+                       (item: SpotifyApi.PlayHistoryObject, i: number) => {
                           const track =
                             item.track;
 
@@ -471,13 +475,16 @@ export default function TimelinePage() {
                               className="bg-white/5 hover:bg-white/10 transition rounded-3xl p-4"
                             >
                               <div className="flex items-center gap-4">
-                                <img
+                                <Image
                                   src={
                                     track
                                       .album
                                       ?.images?.[0]
-                                      ?.url
+                                      ?.url || ''
                                   }
+                                  alt={track.name}
+                                  width={80}
+                                  height={80}
                                   className="w-20 h-20 rounded-2xl object-cover"
                                 />
 
@@ -491,8 +498,7 @@ export default function TimelinePage() {
                                   <p className="text-zinc-400 text-sm truncate">
                                     {track.artists
                                       .map(
-                                        (a: any) =>
-                                          a.name
+                                        (a: SpotifyApi.ArtistObjectSimplified) => a.name
                                       )
                                       .join(", ")}
                                   </p>

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 interface Props {
   user?: {
     name?: string | null;
@@ -13,9 +15,11 @@ export function UserCard({
     <div className="glass rounded-3xl p-6">
       <div className="flex items-center gap-4">
         {user?.image ? (
-          <img
-            src={user.image}
+          <Image
+            src={user.image || ''}
             alt={user?.name || "User"}
+            width={64}
+            height={64}
             className="w-16 h-16 rounded-full object-cover"
           />
         ) : (

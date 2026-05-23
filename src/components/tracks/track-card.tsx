@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 interface Props {
   track: SpotifyApi.TrackObjectFull;
@@ -44,12 +45,14 @@ export function TrackCard({
       className="glass rounded-3xl overflow-hidden group block"
     >
       <div className="relative aspect-square overflow-hidden">
-        <img
+        <Image
           src={
             track.album?.images?.[0]
               ?.url || ""
           }
           alt={track.name}
+          width={400}
+          height={400}
           className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
         />
 
